@@ -1,0 +1,122 @@
+  :root { --size: 410px; }
+
+  * { box-sizing: border-box; }
+  body {
+    min-height: 100vh;
+    margin: 0;
+    display: grid;
+    place-items: center;
+    background: #111;
+    color: #fff;
+    font-family: system-ui, sans-serif;
+  }
+
+  .clock-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .clock {
+    width: var(--size);
+    height: var(--size);
+    position: relative;
+    border-radius: 50%;
+    background: radial-gradient(#000 55%, #0a0a0a 56%) center/cover, #000;
+    border: 8px solid #e5e5e5;
+    box-shadow:
+      0 0 0 2px rgba(255,255,255,0.06) inset,
+      0 20px 60px rgba(0,0,0,0.6);
+  }
+
+  /* optional tick marks */
+  .clock::before {
+    content: "";
+    position: absolute; inset: 0;
+    border-radius: 50%;
+    background:
+      conic-gradient(from -90deg,
+        #fff 0deg 2deg, transparent 2deg 28deg),
+      conic-gradient(from -90deg,
+        rgba(255,255,255,.15) 0deg 0.5deg, transparent 0.5deg 29.5deg);
+    mask: radial-gradient(circle at center, transparent 76%, #000 76%);
+    opacity: .6;
+  }
+
+  .center {
+    position: absolute;
+    left: 50%; top: 50%;
+    width: 16px; height: 16px;
+    background: #fff;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 5;
+    box-shadow: 0 0 0 3px #111, 0 0 8px rgba(255,255,255,.4) inset;
+  }
+
+  .hand {
+    position: absolute;
+    left: 50%; top: 50%;
+    transform-origin: 0% 50%;
+    transform: translateY(-50%) rotate(var(--rotation, 0deg));
+    will-change: transform;
+    border-radius: 999px;
+  }
+
+  /* Hour hand */
+  .hand.hour {
+    width: 34%;
+    height: 10px;
+    background: #e8e8e8;
+    box-shadow: 0 2px 6px rgba(0,0,0,.5);
+    z-index: 2;
+  }
+
+  /* Minute hand */
+  .hand.minute {
+    width: 48%;
+    height: 6px;
+    background: #fff;
+    box-shadow: 0 2px 6px rgba(0,0,0,.45);
+    z-index: 3;
+  }
+
+  /* Second hand */
+  .hand.second {
+    width: 46%;
+    height: 2px;
+    background: #ff2d2d;
+    box-shadow: 0 1px 4px rgba(0,0,0,.4);
+    z-index: 4;
+  }
+
+  /* Digital clock styling */
+  .digital {
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+    font-weight: bold;
+    color: #0f0;
+    text-shadow: 0 0 8px rgba(0,255,0,0.7);
+  }
+
+.clock .numbers {
+  position: absolute;
+  inset: 0;
+}
+
+.clock .numbers .num {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  /* Compute position dynamically based on clock size */
+  --radius: calc(var(--size) / 2 - 20px); /* 20px margin from edge */
+  transform: 
+    rotate(calc(var(--i) * 30deg))        /* rotate to hour position */
+    translateY(calc(-1 * var(--radius)))  /* push outward from center */
+    rotate(calc(-1 * var(--i) * 30deg)); /* keep upright */
+  font-size: calc(var(--size) / 15);      /* scales with clock size */
+  font-weight: bold;
+  color: #fff;
+  pointer-events: none;
+}
